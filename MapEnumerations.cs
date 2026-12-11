@@ -335,6 +335,28 @@ namespace RealmStudioShapeRenderingLib
         Icecap
     }
 
+    public enum WorldGenerationPreset
+    {
+        NotSet,
+
+        Temperate,      // Moderate average temperature
+        Tropical,       // Warm average temperature
+        Desert,         // Dry climate, limited surface water
+        Arctic,          // Very cold average temperature
+
+        LandWorld,      // High proportion of land
+        WaterWorld,     // High proportion of water
+        OceanWorld      // Extremely high proportion of ocean
+    }
+
+    public enum LandformDensity
+    {
+        NotSet,
+        Sparse,
+        Moderate,
+        Dense
+    }
+
     public enum RealmCreationOperation
     {
         NotSet,

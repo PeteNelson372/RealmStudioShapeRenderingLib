@@ -319,6 +319,10 @@ namespace RealmStudioShapeRenderingLib
         public void ApplyScale(float factor)
         {
             FontStyle.Size = _startFontSize * factor;
+
+            _renderFont?.Dispose();
+            _renderFont = null;
+
             BoundsModified = true;
         }
 
@@ -343,7 +347,7 @@ namespace RealmStudioShapeRenderingLib
             if (BoundsModified)
                 UpdateBounds(GetFont());
 
-            return CurvePath != null
+            return CurvePath != null && !CurvePath.IsEmpty
                 ? CurveBounds.Contains(worldPos)
                 : Bounds.Contains(worldPos);
         }

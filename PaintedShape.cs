@@ -118,19 +118,20 @@ namespace RealmStudioShapeRenderingLib
         /// </summary>
         private void CommitStroke()
         {
-            var strokePath = _pathBuilder.Snapshot();
+            using SKPath strokePath = _pathBuilder.Snapshot();
 
             if (strokePath.IsEmpty)
                 return;
 
-            SKPath result = HitPath.IsEmpty
+            using SKPath result = HitPath.IsEmpty
                 ? new SKPath(strokePath)
                 {
                     FillType = SKPathFillType.EvenOdd
                 }
                 : HitPath.Op(strokePath, SKPathOp.Union);
 
-            SetGeometry(result);
+            if (result != null)
+                SetGeometry(result);
         }
 
         public override void RestoreGeometry(SKPath geometry)

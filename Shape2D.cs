@@ -85,8 +85,7 @@ namespace RealmStudioShapeRenderingLib
         public virtual void RestoreGeometry(SKPath path)
         {
             ArgumentNullException.ThrowIfNull(path);
-
-            SetGeometry(new SKPath(path));
+            SetGeometry(path);
         }
 
         public virtual SKPath CloneGeometry()

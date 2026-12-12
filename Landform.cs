@@ -723,9 +723,13 @@
         {
             RenderBaseFill(canvas);
 
-            var center = new SKPoint(Bounds.MidX, Bounds.MidY);
+            var center = new SKPoint(
+                Bounds.MidX,
+                Bounds.MidY);
 
-            float radius = Math.Max(Bounds.Width, Bounds.Height) * 0.5f;
+            float radius = Math.Max(
+                Bounds.Width,
+                Bounds.Height) * 0.5f;
 
             using var shader = SKShader.CreateRadialGradient(
                 center,
@@ -737,42 +741,69 @@
                 [0f, 1f],
                 SKShaderTileMode.Clamp);
 
-            var paint = PaintObjects.LandformRenderFastPaint;
+            SKPaint paint = PaintObjects.LandformRenderFastPaint;
+
             paint.Shader = shader;
 
-            using (new SKAutoCanvasRestore(canvas))
+            try
             {
-                canvas.ClipPath(HitPath, SKClipOperation.Intersect, true);
-                canvas.DrawRect(Bounds, paint);
+                using (new SKAutoCanvasRestore(canvas))
+                {
+                    canvas.ClipPath(
+                        HitPath,
+                        SKClipOperation.Intersect,
+                        true);
 
-                RenderOutline(canvas);
+                    canvas.DrawRect(Bounds, paint);
+
+                    RenderOutline(canvas);
+                }
+            }
+            finally
+            {
+                paint.Shader = null;
             }
         }
 
 
         private void RenderBaseFill(SKCanvas canvas)
         {
-            SKShader shader;
+            SKPaint paint = PaintObjects.LandBaseFillPaint;
 
-            // Base color shader (always present)
-            var colorShader = SKShader.CreateColor(Shading.LandformBackgroundColor);
+            SKShader? temporaryShader = null;
 
-            if (Shading.UseTextureBackground && _resolvedTextureShader != null)
+            if (Shading.UseTextureBackground &&
+                _resolvedTextureShader != null)
             {
-                shader = _resolvedTextureShader;
+                paint.Shader = _resolvedTextureShader;
             }
             else
             {
-                shader = colorShader;
+                temporaryShader =
+                    SKShader.CreateColor(Shading.LandformBackgroundColor);
+
+                paint.Shader = temporaryShader;
             }
 
-            SKPaint p = PaintObjects.LandBaseFillPaint;
-            p.Shader = shader;
+            try
+            {
+                using (new SKAutoCanvasRestore(canvas))
+                {
+                    canvas.ClipPath(
+                        HitPath,
+                        SKClipOperation.Intersect,
+                        true);
 
-            canvas.Save();
-            canvas.ClipPath(HitPath, SKClipOperation.Intersect, true);
-            canvas.DrawPath(HitPath, p);
-            canvas.Restore();
+                    canvas.DrawPath(HitPath, paint);
+                }
+            }
+            finally
+            {
+                // Do not leave a temporary shader attached to a shared paint.
+                paint.Shader = null;
+
+                temporaryShader?.Dispose();
+            }
         }
 
 

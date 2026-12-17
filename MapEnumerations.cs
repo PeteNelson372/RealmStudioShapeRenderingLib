@@ -357,6 +357,34 @@ namespace RealmStudioShapeRenderingLib
         Dense
     }
 
+    /// <summary>
+    /// Identifies the current phase of realm generation.
+    /// Additional phases can be added as the generation pipeline grows.
+    /// </summary>
+    public enum WorldGenerationPhase
+    {
+        Preparing,
+        WorldLayout,
+        LandformGeneration,
+        HeightmapGeneration,
+        RegionGeneration,
+        BiomeGeneration,
+        CultureGeneration,
+        Finalization
+    }
+
+    public enum LandformTerrainType
+    {
+        Unclassified,
+        Continent,
+        Island,
+        ArchipelagoIsland,
+        AtollIsland,
+        CoastalIsland,
+        NorthernIcecap,
+        SouthernIcecap
+    }
+
     public enum RealmCreationOperation
     {
         NotSet,

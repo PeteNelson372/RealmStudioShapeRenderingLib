@@ -25,6 +25,8 @@
         public CoastlineSettings Coastline { get; set; } = new();
         [XmlElement]
         public LandformShadingSettings Shading { get; set; } = new();
+        [XmlElement]
+        public LandformTerrainType TerrainType { get; set; } = LandformTerrainType.Unclassified;
         [XmlIgnore]
         public LandformRenderMode RenderMode { get; set; } = LandformRenderMode.Final;
         [XmlIgnore]
@@ -71,6 +73,8 @@
 
             LandformName = source.LandformName;
             LandformDescription = source.LandformDescription;
+
+            TerrainType = source.TerrainType;
         }
 
         public void BeginInteractive()

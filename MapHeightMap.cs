@@ -670,13 +670,13 @@ namespace RealmStudioShapeRenderingLib
         }
 
         public unsafe void UpdateHeightMapBitmap(
-    SKBitmap bitmap,
-    float[,] heightMap,
-    int left,
-    int top,
-    int right,
-    int bottom,
-    SKColor[] colorLookup)
+            SKBitmap bitmap,
+            float[,] heightMap,
+            int left,
+            int top,
+            int right,
+            int bottom,
+            SKColor[] colorLookup)
         {
             if (colorLookup == null || colorLookup.Length == 0)
                 return;

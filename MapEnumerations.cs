@@ -385,6 +385,19 @@ namespace RealmStudioShapeRenderingLib
         SouthernIcecap
     }
 
+    /// <summary>
+    /// Describes the broad morphological family of an individual mountain.
+    /// This is generation metadata, not a geological simulation.
+    /// </summary>
+    public enum MountainType
+    {
+        FaultBlock,
+        Stratovolcano,
+        CinderCone,
+        ShieldVolcano,
+        Dome
+    }
+
     public enum RealmCreationOperation
     {
         NotSet,

@@ -21,7 +21,7 @@ namespace RealmStudioShapeRenderingLib
     [XmlInclude(typeof(MapScale))]
     [XmlInclude(typeof(MapRegion))]
     [XmlInclude(typeof(MapVignette))]
-    //[XmlInclude(typeof(MapHeightMap))]
+    [XmlInclude(typeof(MapHeightMap))]
     [XmlInclude(typeof(DrawnArrow))]
     [XmlInclude(typeof(DrawingErase))]
     [XmlInclude(typeof(DrawnDiamond))]

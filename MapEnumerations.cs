@@ -398,6 +398,42 @@ namespace RealmStudioShapeRenderingLib
         Dome
     }
 
+    public enum KoppenClimateType
+    {
+        [Description("Not Set")] NotSet,
+        [Description("Af")] TropicalRainforest,
+        [Description("Am")] TropicalMonsoon,
+        [Description("Aw")] TropicalSavannaHumidSummer,
+        [Description("As")] TropicalSavannaDrySummer,
+        [Description("BWh")] HotDesert,
+        [Description("BWk")] ColdDesert,
+        [Description("BSh")] HotSteppe,
+        [Description("BSk")] ColdSteppe,
+        [Description("Cfa")] HumidSubtropical,
+        [Description("Cfb")] TemperateOceanic,
+        [Description("Cfc")] SubpolarOceanic,
+        [Description("Csa")] MediterraneanHotSummer,
+        [Description("Csb")] MediterraneanWarmSummer,
+        [Description("Csc")] MediterraneanColdSummer,
+        [Description("Cwa")] MonsoonHumidSubtropical,
+        [Description("Cwb")] SubtropicalHighland,
+        [Description("Cwc")] ColdSubtropicalHighland,
+        [Description("Dfa")] ContinentalHumidHotSummer,
+        [Description("Dfb")] ContinentalHumidWarmSummer,
+        [Description("Dfc")] Subarctic,
+        [Description("Dfd")] ExtremeSubarctic,
+        [Description("Dsa")] ContinentalMediterraneanHotSummer,
+        [Description("Dsb")] ContinentalMediterraneanWarmSummer,
+        [Description("Dsc")] ContinentalMediterraneanColdSummer,
+        [Description("Dsd")] ContinentalMediterraneanVeryColdSummer,
+        [Description("Dwa")] ContinentalMonsoonHotSummer,
+        [Description("Dwb")] ContinentalMonsoonWarmSummer,
+        [Description("Dwc")] SubarcticMonsoon,
+        [Description("Dwd")] ExtremeSubarcticMonsoon,
+        [Description("ET")] Tundra,
+        [Description("EF")] PolarIcecap
+    }
+
     public enum RealmCreationOperation
     {
         NotSet,
